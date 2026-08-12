@@ -14,23 +14,31 @@ const appSetting = {
     databaseURL: "https://catcart-7749d-default-rtdb.asia-southeast1.firebasedatabase.app/"
 }
 
+//argument appSetting: to connect the project with the database
 const app = initializeApp(appSetting);
+//get the db
 const database = getDatabase(app);
-//creating reference to connect to a db
-const cartInDB = ref(database, "cart")
+//creating reference to connect to a db called "shoppingList"
+const shoppingListInDB = ref(database, "shoppingList")
 
 const inputFieldEl = document.querySelector("#input-field");
 const addBtnEl = document.querySelector("#add-button");
+const shoppingListEl = document.querySelector("#shopping-list")
 
 addBtnEl.addEventListener('click', function() {
     let inputValue = inputFieldEl.value
    
     if(inputValue.trim() !== "") {
-       push(cartInDB,inputValue) 
+        //get the inputValue and push it into the database
+       push(shoppingListInDB,inputValue) 
+
+       //added a new element inside of the ul "shoppingListEl"
+       shoppingListEl.innerHTML += `<li> ${inputValue}</li>`
 
        //clear the input field after adding
        inputFieldEl.value = "";
     }
 });
+
 
 
