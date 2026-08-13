@@ -1,7 +1,10 @@
 //just to know what is export and import
 import {add} from "./function.js";
 console.log(add(1,2)); //3
-//end of export and import 
+//end of export and import
+
+import {clearInput} from "./function.js";
+import {appendItemEl} from "./function.js";
 
 //**firebase config 
 //initialize firebase web app
@@ -20,6 +23,8 @@ const app = initializeApp(appSetting);
 const database = getDatabase(app);
 //creating reference to connect to a db called "shoppingList"
 const shoppingListInDB = ref(database, "shoppingList")
+//**end of firebase config
+
 
 const inputFieldEl = document.querySelector("#input-field");
 const addBtnEl = document.querySelector("#add-button");
@@ -33,12 +38,12 @@ addBtnEl.addEventListener('click', function() {
        push(shoppingListInDB,inputValue) 
 
        //added a new element inside of the ul "shoppingListEl"
-       shoppingListEl.innerHTML += `<li> ${inputValue}</li>`
+       appendItemEl(shoppingListEl,inputValue);
 
        //clear the input field after adding
-       inputFieldEl.value = "";
+       clearInput(inputFieldEl)
+       
     }
 });
-
 
 
