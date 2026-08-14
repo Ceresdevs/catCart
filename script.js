@@ -27,31 +27,31 @@ const shoppingListInDB = ref(database, "shoppingList")
 
 const inputFieldEl = document.querySelector("#input-field");
 const addBtnEl = document.querySelector("#add-button");
-const shoppingListEl = document.querySelector("#shopping-list")
+const shoppingListEl = document.querySelector("#shopping-list");
 
-//firebase: built-in functions and method to listen the changes from the database
-//onvalue: run everytime there's a changes in the database
+// Firebase function that triggers automatically whenever database data changes
 onValue(shoppingListInDB, function(snapshot) {
 
-    //setting an data(object) in database into array and gets the value
-    let cart = Object.values(snapshot.val());
+    // Converts the raw Firebase data object into a clean list (array)
+     // 'snapshot' is a data object (not a function). It holds a copy of your database data.
+    let cart = Object.entries(snapshot.val());
     
+    // Displays the shopping list items on the screen
     render(cart)
-    //clear before run
+     
+    // Clears the text input field
     clearInput();
-
-
 })
 
+//push data to the database
 addBtnEl.addEventListener('click', function() {
     let inputValue = inputFieldEl.value
-   
+
+    checkInput()
+
     if(inputValue.trim() !== "") {
         //get the inputValue and push it into the database
        push(shoppingListInDB,inputValue) 
-
-    //    //added a new element inside of the ul "shoppingListEl"
-    //    appendItemEl(inputValue);
 
        //clear the input field after adding
        clearInput()
@@ -60,23 +60,42 @@ addBtnEl.addEventListener('click', function() {
 });
 
 //render shoppingList
-function render(shoppingCart) {
-    
+function render(itemsArray) {
      // Clear the <ul> before rendering again to prevent duplicate items
-    shoppingListEl.innerHTML = "";
+     clearUlEl()
 
-    for(let i = 0; i < shoppingCart.length; i++) {
-        shoppingListEl.innerHTML += `<li> ${shoppingCart[i]}</li>`
+    //append and display the items and elements
+    for(let i = 0; i < itemsArray.length; i++) {
+        let currentItem = itemsArray[i]
+
+        //get the indexe's of id's and values 
+        let currentItemID = currentItem[0]
+        let currentItemValue = currentItem[1];
+
+        //render the value
+       appendItemEl(currentItemValue);
     }
 }
 
 
-// //function: apppend new element with a value of the input value
-// function appendItemEl(itemValue) {
-//      shoppingListEl.innerHTML += `<li> ${itemValue}</li>`
-// }
+//function: apppend new element with a value of the input value
+function appendItemEl(itemValue) {
+     shoppingListEl.innerHTML += `<li> ${itemValue}</li>`
+}
 
 //function: clear value
 function clearInput() {
-    return inputFieldEl.value = ""
+    inputFieldEl.value = ""
+}
+
+//function: clear ul list before rendering to prevent render duplication
+function clearUlEl() {
+    shoppingListEl.innerHTML = "";
+}
+
+function checkInput() {
+    let userInput = inputFieldEl.value;
+    if(userInput === "") {
+        inputFieldEl.placeholder = 'Please enter your entry...'; 
+    }
 }
